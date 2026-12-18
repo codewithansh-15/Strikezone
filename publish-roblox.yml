@@ -1,0 +1,16 @@
+name: Publish STRIKEZONE v3 to Roblox
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ "STRIKEZONE-v3.rbxlx", "src/**" ]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish via Open Cloud
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          ROBLOX_PLACE_ID: ${{ secrets.ROBLOX_PLACE_ID }}
+        run: bash publish_open_cloud.sh STRIKEZONE-v3.rbxlx
